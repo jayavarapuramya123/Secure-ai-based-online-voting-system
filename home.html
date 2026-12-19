@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}SecureVote AI — Home{% endblock %}
+
+{% block content %}
+
+<!-- ============================================ -->
+<!-- HERO -->
+<!-- ============================================ -->
+
+<section class="hero">
+    <h1>🗳️ SecureVote AI</h1>
+    <p>
+        A secure and accessible AI-based digital voting prototype.
+        Built with modern security practices, AI-assisted guidance,
+        and a simple, accessible interface.
+    </p>
+    <div class="hero-actions">
+        <a href="{{ url_for('register') }}" class="btn btn-white btn-lg">
+            📝 Register to Vote
+        </a>
+        <a href="{{ url_for('login') }}" class="btn btn-ghost-white btn-lg">
+            🔐 Voter Login
+        </a>
+    </div>
+</section>
+
+
+<!-- ============================================ -->
+<!-- FEATURES -->
+<!-- ============================================ -->
+
+<div class="page-header">
+    <h1>✨ Key Features</h1>
+    <p>Built with security, accessibility, and AI at the core</p>
+</div>
+
+<div class="grid grid-3">
+
+    <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>Secure Authentication</h3>
+        <p>
+            SHA-256 password hashing and secure session management
+            protect voter accounts from unauthorized access.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">♿</div>
+        <h3>Accessible Interface</h3>
+        <p>
+            Clean, simple design built for all users — easy navigation,
+            clear labels, and responsive layout.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>AI Voting Assistant</h3>
+        <p>
+            Gemini AI provides neutral, factual guidance about the
+            voting process without influencing voter choices.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">1️⃣</div>
+        <h3>One Person — One Vote</h3>
+        <p>
+            Database-enforced unique constraint prevents any voter
+            from casting multiple votes.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Vote Confirmation</h3>
+        <p>
+            Two-step confirmation process ensures voters review and
+            confirm their selection before final submission.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Admin Dashboard</h3>
+        <p>
+            Real-time voting statistics and candidate results with
+            visual progress indicators for administrators.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- ============================================ -->
+<!-- SECURITY FEATURES -->
+<!-- ============================================ -->
+
+<hr class="section-divider">
+
+<div class="page-header">
+    <h1>🔒 Security Features</h1>
+    <p>Multiple layers of protection for a trustworthy voting experience</p>
+</div>
+
+<ul class="feature-list">
+    <li>
+        <span class="feature-check">✅</span>
+        SHA-256 password hashing — passwords are never stored in plain text
+    </li>
+    <li>
+        <span class="feature-check">✅</span>
+        Secure voter authentication — login required before voting
+    </li>
+    <li>
+        <span class="feature-check">✅</span>
+        One person — one vote — database-enforced duplicate prevention
+    </li>
+    <li>
+        <span class="feature-check">✅</span>
+        Database-based vote recording — secure SQLite storage
+    </li>
+    <li>
+        <span class="feature-check">✅</span>
+        Environment variables — API keys stored securely in .env
+    </li>
+    <li>
+        <span class="feature-check">✅</span>
+        Flask session management — encrypted session cookies
+    </li>
+</ul>
+
+{% endblock %}

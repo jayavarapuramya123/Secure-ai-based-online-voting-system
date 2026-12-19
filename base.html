@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SecureVote AI — Secure & Accessible AI-Based Online Voting System">
+    <title>{% block title %}SecureVote AI{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- SIDEBAR NAVIGATION -->
+    <!-- ============================================ -->
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🗳️</div>
+            <h2 class="sidebar-title">SecureVote AI</h2>
+            <p class="sidebar-subtitle">Secure Digital Voting</p>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="{{ url_for('home') }}"
+               class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="{{ url_for('register') }}"
+               class="nav-link {% if request.endpoint == 'register' %}active{% endif %}">
+                <span class="nav-icon">📝</span>
+                <span>Register</span>
+            </a>
+            <a href="{{ url_for('login') }}"
+               class="nav-link {% if request.endpoint == 'login' %}active{% endif %}">
+                <span class="nav-icon">🔐</span>
+                <span>Login</span>
+            </a>
+
+            {% if session.get('logged_in') %}
+            <a href="{{ url_for('dashboard') }}"
+               class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                <span class="nav-icon">🗳️</span>
+                <span>Vote</span>
+            </a>
+            {% endif %}
+
+            <a href="{{ url_for('admin') }}"
+               class="nav-link {% if request.endpoint == 'admin' %}active{% endif %}">
+                <span class="nav-icon">👨‍💼</span>
+                <span>Admin</span>
+            </a>
+            <a href="{{ url_for('assistant') }}"
+               class="nav-link {% if request.endpoint == 'assistant' %}active{% endif %}">
+                <span class="nav-icon">🤖</span>
+                <span>AI Assistant</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            {% if session.get('logged_in') %}
+            <div class="user-badge">
+                <span class="user-avatar">👤</span>
+                <span class="user-name">{{ session['username'] }}</span>
+            </div>
+            <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+            {% else %}
+            <div class="sidebar-badges">
+                <div class="badge badge-secure">🔒 Secure Voting</div>
+                <div class="badge badge-ai">🤖 AI Assisted</div>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- MOBILE TOP BAR -->
+    <!-- ============================================ -->
+
+    <div class="mobile-topbar">
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="mobile-brand">🗳️ SecureVote AI</div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT -->
+    <!-- ============================================ -->
+
+    <main class="main-content">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}" role="alert">
+                {% if category == 'success' %}✅
+                {% elif category == 'error' %}❌
+                {% elif category == 'warning' %}⚠️
+                {% else %}ℹ️{% endif %}
+                {{ message }}
+                <button class="flash-close" aria-label="Close">&times;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // Mobile sidebar toggle
+        const hamburger = document.getElementById('hamburger');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('show');
+                hamburger.classList.toggle('active');
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('show');
+                hamburger.classList.remove('active');
+            });
+        }
+
+        // Flash message auto-dismiss
+        document.querySelectorAll('.flash-close').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.parentElement.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => btn.parentElement.remove(), 300);
+            });
+        });
+
+        setTimeout(() => {
+            document.querySelectorAll('.flash').forEach(el => {
+                el.style.animation = 'slideOut 0.3s ease forwards';
+                setTimeout(() => el.remove(), 300);
+            });
+        }, 5000);
+    </script>
+
+</body>
+</html>

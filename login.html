@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - SecureVote AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(135deg,
+                    #667eea,
+                    #764ba2);
+        }
+
+
+        .login-container {
+
+            width: 420px;
+            max-width: 90%;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.20);
+        }
+
+
+        .logo {
+
+            text-align: center;
+
+            font-size: 45px;
+
+            margin-bottom: 10px;
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            margin: 5px 0;
+
+            color: #222;
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #666;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* Flash messages */
+
+        .message {
+
+            padding: 12px;
+
+            margin-bottom: 15px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+        }
+
+
+        .success {
+
+            background: #dcfce7;
+
+            color: #166534;
+        }
+
+
+        .error {
+
+            background: #fee2e2;
+
+            color: #991b1b;
+        }
+
+
+        .warning {
+
+            background: #fef3c7;
+
+            color: #92400e;
+        }
+
+
+        .info {
+
+            background: #dbeafe;
+
+            color: #1e40af;
+        }
+
+
+        /* Form */
+
+        label {
+
+            display: block;
+
+            margin-top: 15px;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+
+            color: #333;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        input:focus {
+
+            border-color: #667eea;
+
+            box-shadow:
+                0 0 0 2px rgba(102, 126, 234, 0.15);
+        }
+
+
+        .login-button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 25px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #667eea;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .login-button:hover {
+
+            background: #5568d9;
+
+            transform: translateY(-1px);
+        }
+
+
+        .register-link {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #666;
+        }
+
+
+        .register-link a {
+
+            color: #667eea;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+
+        .register-link a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        .back-home {
+
+            text-align: center;
+
+            margin-top: 15px;
+        }
+
+
+        .back-home a {
+
+            color: #777;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        .back-home a:hover {
+
+            color: #667eea;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="login-container">
+
+
+        <!-- Logo -->
+
+        <div class="logo">
+            🗳️
+        </div>
+
+
+        <h1>
+            SecureVote AI
+        </h1>
+
+
+        <p class="subtitle">
+            🔐 Secure Voter Login
+        </p>
+
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+        {% for category, message in messages %}
+
+        <div class="message {{ category }}">
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+        {% endwith %}
+
+
+        <!-- Login Form -->
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+
+            <!-- Voter ID -->
+
+            <label for="voter_id">
+                🪪 Voter ID
+            </label>
+
+            <input type="text" id="voter_id" name="voter_id" placeholder="Enter Voter ID" autocomplete="username"
+                required>
+
+
+            <!-- Username -->
+
+            <label for="username">
+                👤 Username
+            </label>
+
+            <input type="text" id="username" name="username" placeholder="Enter Username" required>
+
+
+            <!-- Password -->
+
+            <label for="password">
+                🔑 Password
+            </label>
+
+            <input type="password" id="password" name="password" placeholder="Enter Password" required>
+
+
+            <!-- Login -->
+
+            <button type="submit" class="login-button">
+
+                🔐 Login
+
+            </button>
+
+
+        </form>
+
+
+        <!-- Register -->
+
+        <div class="register-link">
+
+            Don't have an account?
+
+            <a href="{{ url_for('register') }}">
+                Register here
+            </a>
+
+        </div>
+
+
+        <!-- Home -->
+
+        <div class="back-home">
+
+            <a href="{{ url_for('home') }}">
+                ← Back to Home
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

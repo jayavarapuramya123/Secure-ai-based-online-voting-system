@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Voter Dashboard — SecureVote AI{% endblock %}
+
+{% block content %}
+
+<!-- ============================================ -->
+<!-- WELCOME -->
+<!-- ============================================ -->
+
+<div class="welcome-card">
+    <div class="welcome-avatar">👋</div>
+    <div class="welcome-text">
+        <h3>Welcome, {{ username }}!</h3>
+        <p>Your voter dashboard — cast your vote securely</p>
+    </div>
+</div>
+
+
+{% if already_voted %}
+
+<!-- ============================================ -->
+<!-- ALREADY VOTED -->
+<!-- ============================================ -->
+
+<div class="voted-banner">
+    <div class="voted-icon">✅</div>
+    <h2>You Have Already Voted</h2>
+    <p>
+        Your vote has been securely recorded.
+        Multiple voting is not allowed — one person, one vote.
+    </p>
+</div>
+
+{% else %}
+
+<!-- ============================================ -->
+<!-- CANDIDATE SELECTION -->
+<!-- ============================================ -->
+
+<div class="page-header">
+    <h1>👥 Choose Your Candidate</h1>
+    <p>Select one candidate, then confirm your vote</p>
+</div>
+
+<form method="POST" action="{{ url_for('vote') }}" id="voteForm">
+
+    <div class="grid grid-3">
+
+        <label class="candidate-card" id="card-a">
+            <input type="radio" name="candidate" value="Candidate A"
+                   style="display:none;" onchange="selectCandidate(this)">
+            <div class="candidate-icon">🟦</div>
+            <h3>Candidate A</h3>
+            <p>Development & Technology</p>
+            <span class="btn btn-primary select-btn">Select</span>
+        </label>
+
+        <label class="candidate-card" id="card-b">
+            <input type="radio" name="candidate" value="Candidate B"
+                   style="display:none;" onchange="selectCandidate(this)">
+            <div class="candidate-icon">🟩</div>
+            <h3>Candidate B</h3>
+            <p>Education & Healthcare</p>
+            <span class="btn btn-success select-btn">Select</span>
+        </label>
+
+        <label class="candidate-card" id="card-c">
+            <input type="radio" name="candidate" value="Candidate C"
+                   style="display:none;" onchange="selectCandidate(this)">
+            <div class="candidate-icon">🟨</div>
+            <h3>Candidate C</h3>
+            <p>Environment & Sustainability</p>
+            <span class="btn btn-outline select-btn">Select</span>
+        </label>
+
+    </div>
+
+    <!-- Confirmation Box (hidden by default) -->
+    <div class="confirm-box" id="confirmBox" style="display:none;">
+        <h3>⚠️ Confirm Your Vote</h3>
+        <p>You are about to vote for <strong id="confirmName"></strong>. This action cannot be undone.</p>
+        <div class="confirm-actions">
+            <button type="submit" class="btn btn-success btn-lg">
+                ✅ Confirm Vote
+            </button>
+            <button type="button" class="btn btn-danger btn-lg" onclick="cancelVote()">
+                ❌ Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- Cast Vote button (shown before confirmation) -->
+    <div style="margin-top:28px; text-align:center;" id="castVoteSection">
+        <button type="button" class="btn btn-primary btn-lg" onclick="showConfirmation()"
+                id="castVoteBtn" disabled>
+            🗳️ Cast My Vote
+        </button>
+    </div>
+
+</form>
+
+{% endif %}
+
+
+<script>
+    let selectedCandidate = null;
+
+    function selectCandidate(radio) {
+        // Remove selected class from all cards
+        document.querySelectorAll('.candidate-card').forEach(card => {
+            card.classList.remove('selected');
+        });
+
+        // Add selected class to parent label
+        radio.closest('.candidate-card').classList.add('selected');
+        selectedCandidate = radio.value;
+
+        // Enable cast vote button
+        document.getElementById('castVoteBtn').disabled = false;
+    }
+
+    function showConfirmation() {
+        if (!selectedCandidate) return;
+
+        document.getElementById('confirmName').textContent = selectedCandidate;
+        document.getElementById('confirmBox').style.display = 'block';
+        document.getElementById('castVoteSection').style.display = 'none';
+
+        // Smooth scroll to confirmation
+        document.getElementById('confirmBox').scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+    }
+
+    function cancelVote() {
+        document.getElementById('confirmBox').style.display = 'none';
+        document.getElementById('castVoteSection').style.display = 'block';
+    }
+</script>
+
+{% endblock %}

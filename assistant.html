@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}AI Voting Assistant — SecureVote AI{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>🤖 AI Voting Assistant</h1>
+    <p>
+        Ask questions about the voting process. The AI provides
+        neutral guidance and does not recommend any candidate.
+    </p>
+</div>
+
+<div class="form-card" style="max-width:640px;">
+
+    <h2>💬 Ask a Question</h2>
+    <p class="form-subtitle">Powered by Gemini AI</p>
+
+    <form method="POST" action="{{ url_for('assistant') }}">
+
+        <div class="form-group">
+            <label class="form-label" for="question">Your Question</label>
+            <textarea
+                class="form-textarea"
+                id="question"
+                name="question"
+                placeholder="Example: How do I register to vote?"
+                rows="4"
+                required
+            >{{ question }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg">
+            🤖 Ask AI
+        </button>
+
+    </form>
+
+</div>
+
+
+{% if answer %}
+
+<!-- ============================================ -->
+<!-- AI RESPONSE -->
+<!-- ============================================ -->
+
+<div class="ai-response" style="max-width:640px; margin:0 auto;">
+    <h4>AI Response</h4>
+    <div class="ai-text">{{ answer }}</div>
+</div>
+
+{% endif %}
+
+{% endblock %}
